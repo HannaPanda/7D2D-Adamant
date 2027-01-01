@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 - 2027-01-01
+
+### Added
+
+- **Steel blocks can be upgraded to Adamant in place.** Hit an undamaged
+  steel block with a repair tool: it costs 1 Adamant Ingot (Creative edition: 1 Forged Steel)
+  and keeps its shape and rotation. Glass window shapes cost 10 instead of 1, and broken or
+  empty ones cannot be upgraded.
+
 ## 1.2.7 - 2026-11-26
 
 ### Changed

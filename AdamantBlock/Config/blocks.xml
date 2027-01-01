@@ -34,6 +34,28 @@
 	</append>
 
 	<!-- ================================================================
+	     Upgrade path steel -> adamant: 1 ingot with any repair tool.
+	     Vanilla steel has no UpgradeBlock, so nothing is replaced. ToBlock
+	     names the shape set; ShapesFromXml appends the shape, so a steel ramp
+	     becomes an adamant ramp. The engine scales ItemCount down for
+	     small shapes but never below 1, so a shape costs 1 ingot. Exception:
+	     glass windows carry their own UpgradeBlock values in shapes.xml.
+	     Intact ones cost 10 ingots, broken and empty ones are not upgradable, the same
+	     as for concrete -> steel.
+	     Not concrete -> adamant: a block has exactly one upgrade target, and
+	     that would take the vanilla concrete -> steel upgrade away.
+	     The tools only accept the ingot because of the patch in items.xml.
+	     ================================================================ -->
+	<append xpath="/blocks/block[@name='steelShapes']">
+		<property class="UpgradeBlock">
+			<property name="ToBlock" value="adamantShapes"/>
+			<property name="Item" value="adamantIngot"/>
+			<property name="ItemCount" value="1"/>
+			<property name="UpgradeHitCount" value="4"/>
+		</property>
+	</append>
+
+	<!-- ================================================================
 	     Adamant Spikes Trap. Class "TrunkTip" is the vanilla spike-trap
 	     class (BlockTrunkTip : BlockDamage); its ctor sets
 	     IsCheckCollideWithEntity, which is what makes the engine call

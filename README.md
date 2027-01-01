@@ -49,7 +49,11 @@ The tested version is re-established for every mod release; see `docs/build-and-
    The crucible gate is indirect - `resourceForgedSteel` is itself a forge recipe that
    requires one.
 3. **Adamant Block** - crafted at the **workbench** from `1× Adamant Ingot`.
-4. **Adamant Spikes Trap** - crafted at the **workbench** from `2× Adamant Ingots`.
+4. **Upgrade in place** - a repair tool (stone axe, claw hammer, nail gun) turns a placed,
+   undamaged **steel** block into adamant for `1× Adamant Ingot` and keeps its shape and
+   rotation. Glass window shapes cost 10 ingots, broken or empty ones cannot be upgraded.
+   The creative edition has the same upgrade for forged steel instead of ingots.
+5. **Adamant Spikes Trap** - crafted at the **workbench** from `2× Adamant Ingots`.
 
 Tuning: raise the ore `prob` in `blocks.xml`, or bump the block recipe `count`
 in `recipes.xml`, to taste.

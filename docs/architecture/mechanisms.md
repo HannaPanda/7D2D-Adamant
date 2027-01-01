@@ -120,6 +120,22 @@ Three XML files, survival edition only:
   `25 resourceForgedSteel + 20 resourceConcreteMix + 10 resourceScrapPolymers + 5 resourceScrapLead + 1 adamantOre`;
   `adamantShapes:VariantHelper` at the workbench from `1 adamantIngot`.
 
+**In-place upgrade steel -> adamant** takes two patches in the survival edition, and
+neither works alone (the creative edition has no ingot, costs 1 `resourceForgedSteel` and needs
+only the first one, because the tools already accept steel):
+
+- `Config/blocks.xml` gives `steelShapes` an `UpgradeBlock` (`adamantShapes`, 1 `adamantIngot`).
+  Vanilla steel has none. `ShapesFromXml.AppendShapeName` adds the shape name, and the count is
+  scaled with the shape's `MaterialHitpointMultiplier` (rounded down, minimum 1), so shapes cost
+  1 ingot. Glass windows bring their own values from the vanilla `shapes.xml`: 59 intact ones end
+  up at 10 ingots, the 155 broken and empty ones keep their own target and are not upgradable.
+- `Config/items.xml` adds the ingot to `Allowed_upgrade_items` of every repair tool that accepts
+  forged steel. `ItemActionRepair.CanRemoveRequiredResource` refuses items not on that list.
+
+The game performs an upgrade as `DamageBlock(-1)` on the **old** block. The damage gate checks
+the material of that block, which is steel, so it does not interfere. Concrete deliberately does
+not upgrade to adamant: a block has one target, and concrete -> steel would be lost.
+
 **The ingot recipe must not be a forge recipe** - this was a real bug. The forge block
 declares `Modules="tools,output,fuel,material_input"` with
 `InputMaterials="iron,brass,lead,glass,stone,clay"`, and its

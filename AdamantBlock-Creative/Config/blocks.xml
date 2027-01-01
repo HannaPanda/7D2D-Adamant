@@ -32,6 +32,20 @@
 	</append>
 
 	<!-- ================================================================
+	     Upgrade path steel -> adamant. Same as the survival edition, but it
+	     costs 1 forged steel because Creative has no ingot. Every repair tool
+	     already accepts forged steel, so no items.xml patch is needed.
+	     ================================================================ -->
+	<append xpath="/blocks/block[@name='steelShapes']">
+		<property class="UpgradeBlock">
+			<property name="ToBlock" value="adamantShapes"/>
+			<property name="Item" value="resourceForgedSteel"/>
+			<property name="ItemCount" value="1"/>
+			<property name="UpgradeHitCount" value="4"/>
+		</property>
+	</append>
+
+	<!-- ================================================================
 	     Adamant Spikes Trap. Identical to the survival edition except that
 	     repair/harvest use wood instead of the (creative-absent) ingot.
 	     See the survival blocks.xml for the full rationale behind

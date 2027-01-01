@@ -28,4 +28,11 @@
 
 	</append>
 
+	<!-- ================================================================
+	     Repair tools only upgrade with items on their own whitelist. Add the
+	     ingot wherever forged steel is allowed (stone axe, claw hammer, nail
+	     gun, and modded tools that follow the vanilla list).
+	     ================================================================ -->
+	<append xpath="/items/item/property[@class='Action1']/property[@name='Allowed_upgrade_items' and contains(@value,'resourceForgedSteel')]/@value">,adamantIngot</append>
+
 </configs>
